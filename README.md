@@ -1,21 +1,35 @@
 # PlantOps ML API
 
-A simple **PyTorch + FastAPI** project that demonstrates:
-
-* Industrial sensor anomaly scoring
-* REST API for inference
-* GPU acceleration on Mac (MPS) or CPU fallback
-
-This project is designed as a portfolio project for AI / ML engineering roles, with an OT (operational technology) / power-plant style use case.
+A simple **PyTorch + FastAPI** service for anomaly detection on industrial sensor data.
+Designed as a portfolio project demonstrating **machine learning inference, GPU acceleration, and API deployment**.
 
 ---
 
-## Features
+## What this project shows
 
-* FastAPI inference API
-* PyTorch device detection (MPS / CUDA / CPU)
-* Example sensor data
-* Easy to run locally
+* Training a PyTorch model
+* Saving and loading model weights
+* REST API for ML inference using FastAPI
+* GPU acceleration on Mac (MPS) with CPU fallback
+* Benchmark endpoint for inference speed
+
+---
+
+## Example Use Case
+
+Monitoring industrial equipment such as:
+
+* pumps
+* turbines
+* compressors
+
+Sensor signals can be analyzed to detect:
+
+* spikes
+* drift
+* abnormal patterns
+
+The API returns an anomaly score that can be used for early fault detection.
 
 ---
 
@@ -23,9 +37,10 @@ This project is designed as a portfolio project for AI / ML engineering roles, w
 
 plantops-ml-api/
 
-app/ → API code
+app/ → API and inference code
 data/ → example requests
-models/ → saved model weights (future)
+models/ → trained model weights
+train.py → training script
 
 ---
 
@@ -42,7 +57,16 @@ pip install -r requirements.txt
 
 ---
 
-## Run the API
+## Train Model
+
+python train.py
+
+This creates:
+models/model.pt
+
+---
+
+## Run API
 
 uvicorn app.main:app --reload
 
@@ -52,30 +76,24 @@ Open in browser:
 
 ---
 
-## Test the API
+## Benchmark
 
-Example request:
+[http://127.0.0.1:8000/benchmark](http://127.0.0.1:8000/benchmark)
 
-{
-"values": [10,11,10,10,50]
-}
+Shows average inference latency and device (CPU or MPS GPU).
 
 ---
 
-## Example Use Case
+## Technologies Used
 
-Monitoring industrial sensor signals such as:
-
-* vibration
-* temperature
-* pressure
-
-The API returns an anomaly score that can be used for early fault detection.
+* Python
+* PyTorch
+* FastAPI
+* NumPy
 
 ---
 
 ## Author
 
 Beril Cabezas
-
-GitHub: [https://github.com/berilcabezas-lang](https://github.com/berilcabezas-lang)
+[https://github.com/berilcabezas-lang](https://github.com/berilcabezas-lang)
