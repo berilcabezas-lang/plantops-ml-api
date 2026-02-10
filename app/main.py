@@ -1,3 +1,4 @@
+from app.benchmark import run_benchmark
 from fastapi import FastAPI
 import torch
 from app.schemas import PredictRequest, PredictResponse
@@ -19,3 +20,11 @@ def root():
 def predict_endpoint(req: PredictRequest):
     score = predict(model=model, device=device, values=req.values)
     return {"anomaly_score": score, "device": device_str}
+
+@app.get("/benchmark")
+def benchmark():
+    avg_ms = run_benchmark(model, device, window)
+    return {
+        "device": device_str,
+        "avg_inference_ms": avg_ms
+    }
